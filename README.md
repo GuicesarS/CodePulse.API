@@ -1,6 +1,8 @@
 # CodePulse.API
 
-A **real-world REST API** built with **ASP.NET Core Web API** and integrated with a modern **Angular 20** frontend.
+[![CI](https://github.com/GuicesarS/CodePulse.API/actions/workflows/ci.yml/badge.svg)](https://github.com/GuicesarS/CodePulse.API/actions/workflows/ci.yml)
+
+A **real-world REST API** built with **ASP.NET Core Web API** and integrated with a modern **Angular 21** frontend.
 This project was developed with the goal of applying full stack concepts, best practices, and real production-like architecture.
 
 ---
@@ -27,7 +29,12 @@ This project was developed with the goal of applying full stack concepts, best p
 **CodePulse** is a blog management system that exposes a RESTful API to handle blog posts, categories, and authentication.
 The backend is responsible for business rules, data persistence, and security, while the Angular frontend consumes the API and provides a responsive user experience.
 
-This repository contains the **API layer** of the application.
+This repository contains both parts of the application:
+
+| Path | Content |
+| --- | --- |
+| `src/CodePulse.API` | ASP.NET Core 8 REST API |
+| `src/CodePulseUI/CodePulse` | Angular frontend |
 
 ---
 
@@ -78,17 +85,23 @@ git clone https://github.com/GuicesarS/CodePulse.API.git
 cd CodePulse.API
 ```
 
-Restore dependencies and apply migrations:
+Provide your own settings through environment variables. **Never commit real credentials.**
+
+```bash
+cd src/CodePulse.API/CodePulse.API
+export ConnectionStrings__CodePulseConnectionString="<your SQL Server connection string>"
+export Jwt__Key="<a long random key>"
+```
+
+On Windows PowerShell use `$env:Jwt__Key = "<a long random key>"`.
+
+Apply the migrations (there are two database contexts) and run the API:
 
 ```bash
 dotnet restore
-dotnet ef database update
-```
-
-Run the API:
-
-```bash
-dotnet run
+dotnet ef database update --context ApplicationDbContext
+dotnet ef database update --context AuthDbContext
+dotnet run --launch-profile https
 ```
 
 The API will be available at:
@@ -101,6 +114,18 @@ Swagger documentation:
 
 ```
 https://localhost:7196/swagger
+```
+
+---
+
+### 🔹 Frontend Setup
+
+From the repository root:
+
+```bash
+cd src/CodePulseUI/CodePulse
+npm install
+npm start
 ```
 
 ---
