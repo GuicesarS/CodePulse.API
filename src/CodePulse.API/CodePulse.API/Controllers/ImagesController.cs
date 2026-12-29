@@ -2,7 +2,9 @@
 using CodePulse.API.Models.Dtos.BlogImage;
 using CodePulse.API.Models.Dtos.Requests;
 using CodePulse.API.Repositories.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.RegularExpressions;
 
 namespace CodePulse.API.Controllers;
 
@@ -18,9 +20,10 @@ public class ImagesController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Writer")]
     public async Task<IActionResult> UploadImage([FromForm] UploadImageRequest request)
     {
-        ValidateForm(request.File);
+        ValidateForm(request);
 
         if (ModelState.IsValid)
         {
@@ -68,8 +71,15 @@ public class ImagesController : ControllerBase
         return Ok(response);
     }
 
-    private void ValidateForm(IFormFile file)
+    private void ValidateForm(UploadImageRequest request)
     {
+        var file = request.File;
+
+        // O nome entra no caminho onde o ficheiro é gravado: separadores ou ".."
+        // permitiriam escrever fora da pasta Images.
+        if (!Regex.IsMatch(request.FileName, @"\A[\w\- ]{1,100}\z"))
+            ModelState.AddModelError("fileName", "File name can only contain letters, numbers, spaces, hyphens and underscores.");
+
         var allowedExtensions = new string[] { ".jpg", ".jpeg", ".png" };
 
         if (!allowedExtensions.Contains(Path.GetExtension(file.FileName).ToLower()))
