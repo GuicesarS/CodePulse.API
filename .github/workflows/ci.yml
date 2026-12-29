@@ -29,3 +29,28 @@ jobs:
 
       - name: Test
         run: dotnet test src/CodePulse.API/CodePulse.API.sln --configuration Release --no-build
+
+  frontend:
+    name: Angular build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/CodePulseUI/CodePulse
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/CodePulseUI/CodePulse/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test -- --watch=false
