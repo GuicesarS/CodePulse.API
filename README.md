@@ -3,7 +3,7 @@
 [![CI](https://github.com/GuicesarS/CodePulse.API/actions/workflows/ci.yml/badge.svg)](https://github.com/GuicesarS/CodePulse.API/actions/workflows/ci.yml)
 
 A **real-world REST API** built with **ASP.NET Core Web API** and integrated with a modern **Angular 21** frontend.
-This project was developed with the goal of applying full stack concepts, best practices, and real production-like architecture.
+This project was developed with the goal of applying full stack concepts and best practices.
 
 ---
 
@@ -20,7 +20,7 @@ This project was developed with the goal of applying full stack concepts, best p
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="40" height="40" alt="SQL Server" />
 </p>
 
-> Full stack project focused on clean architecture, REST principles, and seamless frontend–backend integration.
+> Full stack project focused on REST principles, role-based security, and seamless frontend–backend integration.
 
 ---
 
@@ -53,6 +53,8 @@ This repository contains both parts of the application:
 
 ## 🧱 Architecture Overview
 
+The API is a **single ASP.NET Core project**, organised in folders by responsibility. Controllers receive the requests, map DTOs and call repositories through interfaces; there is no separate application or domain layer.
+
 * **Controllers** – Handle HTTP requests and responses
 * **Repositories** – Encapsulate data access logic
 * **Domain Models** – Represent business entities
@@ -67,7 +69,7 @@ This repository contains both parts of the application:
 
 Make sure you have the following installed:
 
-* .NET SDK (latest LTS)
+* .NET 8 SDK
 * SQL Server (LocalDB or local instance)
 * SQL Server Management Studio (SSMS)
 * Visual Studio 2022
@@ -163,6 +165,7 @@ PUT    /api/Categories/{id}
 * Endpoints can be tested using **Swagger** or **Postman**
 * Entity Framework Core migrations manage database schema
 * CORS is configured for local Angular development
+* Controller tests (xUnit, Moq, FluentAssertions) run in CI: `dotnet test src/CodePulse.API/CodePulse.API.sln`
 
 ---
 
