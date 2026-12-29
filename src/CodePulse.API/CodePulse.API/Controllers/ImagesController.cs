@@ -2,6 +2,7 @@
 using CodePulse.API.Models.Dtos.BlogImage;
 using CodePulse.API.Models.Dtos.Requests;
 using CodePulse.API.Repositories.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CodePulse.API.Controllers;
@@ -18,6 +19,7 @@ public class ImagesController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Writer")]
     public async Task<IActionResult> UploadImage([FromForm] UploadImageRequest request)
     {
         ValidateForm(request.File);

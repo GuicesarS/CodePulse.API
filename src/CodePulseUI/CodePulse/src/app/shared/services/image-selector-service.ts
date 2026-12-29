@@ -29,7 +29,9 @@ export class ImageSelectorService {
     formData.append('FileName', name);
     formData.append('title', title);
 
-    return this.http.post<BlogImage>(`${environment.apiBaseUrl}/api/Images`, formData); 
+    return this.http.post<BlogImage>(`${environment.apiBaseUrl}/api/Images`, formData, {
+      withCredentials: true
+    });
   }
 
   getAllImages(id:WritableSignal<string|undefined>): HttpResourceRef<BlogImage[] | undefined>{
