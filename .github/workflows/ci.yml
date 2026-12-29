@@ -11,13 +11,13 @@ permissions:
 
 jobs:
   build:
-    name: Build
+    name: Build and test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
 
@@ -26,3 +26,6 @@ jobs:
 
       - name: Build
         run: dotnet build src/CodePulse.API/CodePulse.API.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test src/CodePulse.API/CodePulse.API.sln --configuration Release --no-build
